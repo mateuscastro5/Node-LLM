@@ -9,6 +9,7 @@ import {
   casoPublico,
   desfechoFinal,
   pegarEstado,
+  pistasDitasNaFala,
   planejarTurno,
   resumoEstado,
   salvarRegistro,
@@ -52,6 +53,7 @@ app.post("/api/pergunta", async (req: Request, res: Response) => {
     const { analise, uso: usoAnalise } = await analisar(texto);
     const plano = planejarTurno(estado, analise);
     const { texto: fala, uso: usoSuspeito } = await responder(sessao, texto, plano);
+    plano.revelar.push(...pistasDitasNaFala(estado, plano, fala));
 
     const usoTurno = {
       entrada: usoAnalise.entrada + usoSuspeito.entrada,

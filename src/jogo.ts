@@ -112,6 +112,16 @@ export function planejarTurno(estado: Estado, analise: Analise): Plano {
   return { revelar, desconversar, confrontoValido, desfecho, estresse, fim };
 }
 
+export function pistasDitasNaFala(estado: Estado, plano: Plano, fala: string): Pista[] {
+  const texto = fala.toLowerCase();
+  return caso.pistas.filter(
+    (pista) =>
+      !estado.pistas.includes(pista.id) &&
+      !plano.revelar.includes(pista) &&
+      (pista.sinais ?? []).some((sinal) => texto.includes(sinal.toLowerCase()))
+  );
+}
+
 export function aplicarTurno(estado: Estado, plano: Plano, uso: Uso = { entrada: 0, saida: 0 }) {
   estado.estresse = plano.estresse;
   for (const pista of plano.revelar) estado.pistas.push(pista.id);

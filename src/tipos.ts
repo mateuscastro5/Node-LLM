@@ -59,6 +59,7 @@ export interface Pista {
   texto: string;
   fato: string;
   assunto: string;
+  sinais?: string[];
 }
 
 export interface Caso {
