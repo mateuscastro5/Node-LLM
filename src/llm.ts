@@ -24,6 +24,7 @@ export async function chamarLLM(
       messages: mensagens,
       temperature: temperatura,
       max_tokens: maxTokens,
+      reasoning: { enabled: false },
     }),
   });
 
@@ -40,5 +41,8 @@ export async function chamarLLM(
   console.log(`[tokens] entrada ${uso.entrada} | saída ${uso.saida} | modelo ${dados.model ?? MODELO}`);
 
   const texto: string = dados.choices?.[0]?.message?.content ?? "";
+  if (!texto.trim()) {
+    throw new Error(`LLM respondeu sem texto (finish_reason: ${dados.choices?.[0]?.finish_reason ?? "?"})`);
+  }
   return { texto, uso };
 }
