@@ -1,0 +1,23 @@
+{
+  "name": "interrogatorio-ia",
+  "version": "1.0.0",
+  "description": "Trabalho de LLM (FIA): jogo de interrogatório no terminal onde a LLM interpreta um suspeito preso ao dossiê do caso",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.ts",
+    "jogar": "node --disable-warning=ExperimentalWarning terminal.ts",
+    "teste": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning testes.ts",
+    "checar": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

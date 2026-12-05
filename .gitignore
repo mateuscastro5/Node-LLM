@@ -1,0 +1,5 @@
+.env
+node_modules/
+interrogatorios.json
+.DS_Store
+
