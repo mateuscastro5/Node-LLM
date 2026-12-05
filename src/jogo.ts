@@ -73,7 +73,9 @@ export function planejarTurno(estado: Estado, analise: Analise): Plano {
   const revelar: Pista[] = [];
   const desconversar: Pista[] = [];
 
-  for (const topico of analise.topicos) {
+  const topicos = analise.confronto ? [] : analise.topicos;
+
+  for (const topico of topicos) {
     const pistasDoTopico = caso.pistas.filter(
       (pista) => pista.topico === topico && !estado.pistas.includes(pista.id)
     );

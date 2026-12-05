@@ -17,14 +17,15 @@ O suspeito é Rafael, monitor do laboratório, investigado pelo sumiço de um dr
 Responda SOMENTE com um JSON, sem texto antes ou depois, neste formato:
 {"topicos": ["..."], "pressao": 0, "confronto": false, "resumo": "até 12 palavras"}
 
-topicos: lista com zero ou mais destes valores, conforme o assunto da pergunta:
+topicos: lista com zero ou mais destes valores, só para o que a pergunta PERGUNTA diretamente:
 - "onde_estava": onde ele estava, o que fez ou a que horas saiu naquela noite
 - "transporte": como foi para casa, ônibus, carona
-- "chave_armario": a chave do armário ou quem consegue abrir o armário
+- "chave_armario": a chave do armário ou quem consegue abrir o armário (crachá e catraca NÃO são a chave do armário)
 - "mochila": a mochila, o que ele carregava
-- "drone": drones em geral, se ele tem ou entende de drone
+- "drone": se ele tem drone próprio ou entende de drones (citar o drone roubado NÃO conta)
 - "trabalho_dinheiro": trabalho fora da faculdade, bico, freela, dinheiro, dívidas
 - "outro": qualquer outro assunto
+Quando a pergunta só apresenta uma prova (catraca, crachá, vigia, luz acesa), topicos fica [].
 
 pressao:
 0 = pergunta neutra ou conversa
