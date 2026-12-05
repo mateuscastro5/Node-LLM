@@ -48,7 +48,8 @@
       "titulo": "Álibi: horário",
       "texto": "Rafael diz que trancou o Lab 3 e saiu do prédio às 21h45, e que não voltou mais.",
       "fato": "Que trancou o lab e saiu às 21h45 e não voltou mais naquela noite.",
-      "assunto": "o que fez depois que os alunos saíram"
+      "assunto": "o que fez depois que os alunos saíram",
+      "sinais": ["21h45", "21:45"]
     },
     {
       "id": "alibi_onibus",
@@ -57,7 +58,8 @@
       "titulo": "Álibi: ônibus",
       "texto": "Diz que pegou o ônibus T5 das 21h50 e chegou em casa às 22h30.",
       "fato": "Que pegou o T5 das 21h50 e chegou em casa umas 22h30.",
-      "assunto": "como voltou para casa"
+      "assunto": "como voltou para casa",
+      "sinais": ["T5"]
     },
     {
       "id": "chave",
