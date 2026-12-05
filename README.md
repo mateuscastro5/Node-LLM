@@ -2,7 +2,7 @@
 
 Trabalho de LLM da disciplina de Fundamentos de Inteligência Artificial (FIA).
 
-Jogo de investigação no terminal: você é o detetive e interroga um suspeito. A LLM interpreta o suspeito usando só os fatos do dossiê do caso.
+Jogo de investigação no navegador: você é o detetive e interroga um suspeito. A LLM interpreta o suspeito usando só os fatos do dossiê do caso.
 
 ## Rodar
 
