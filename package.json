@@ -8,6 +8,7 @@
     "prestart": "npm run build",
     "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.ts",
     "teste": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning testes.ts",
+    "teste:regras": "node --disable-warning=ExperimentalWarning testes.ts --sem-llm",
     "checar": "tsc --noEmit && tsc -p tsconfig.web.json --noEmit"
   },
   "engines": {
