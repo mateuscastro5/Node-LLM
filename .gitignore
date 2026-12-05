@@ -1,6 +1,6 @@
 .env
 node_modules/
 interrogatorios.json
-public/app.js
+public/js/
 .DS_Store
 
