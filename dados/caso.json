@@ -1,5 +1,110 @@
 {
-  "titulo": "",
-  "evidencias": [],
-  "pistas": []
+  "titulo": "Caso 0147: O sumiço do drone do Laboratório 3",
+  "resumoPublico": "Na noite de quinta-feira, 14 de novembro, o drone de pesquisa Falcão X2 (avaliado em R$ 9.800) desapareceu do armário 4 do Laboratório de Robótica (Lab 3) da Faculdade Horizonte. O armário não foi arrombado. O laboratório foi encontrado trancado normalmente na sexta às 7h50, quando a professora deu falta do drone.",
+  "suspeito": {
+    "nome": "Rafael Teixeira",
+    "idade": 24,
+    "descricao": "Monitor do Lab 3 há um ano, aluno do curso noturno de Análise e Desenvolvimento de Sistemas."
+  },
+  "limitePerguntas": 12,
+  "estresseInicial": 15,
+
+  "evidencias": [
+    {
+      "id": "E1",
+      "titulo": "Registro das catracas do prédio (14/11)",
+      "registros": [
+        { "hora": "19h48", "tipo": "saída", "pessoa": "Helena Duarte (professora)", "catraca": "A" },
+        { "hora": "21h31", "tipo": "saída", "pessoa": "Beatriz Lima (aluna)", "catraca": "A" },
+        { "hora": "21h33", "tipo": "saída", "pessoa": "Thiago Moura (aluno)", "catraca": "A" },
+        { "hora": "21h47", "tipo": "saída", "pessoa": "Rafael Teixeira (monitor)", "catraca": "A" },
+        { "hora": "22h37", "tipo": "entrada", "pessoa": "Rafael Teixeira (monitor)", "catraca": "B (lateral)" },
+        { "hora": "22h58", "tipo": "saída", "pessoa": "Rafael Teixeira (monitor)", "catraca": "B (lateral)" },
+        { "hora": "23h10", "tipo": "saída", "pessoa": "Valdir Santos (vigia)", "catraca": "A" }
+      ]
+    },
+    {
+      "id": "E2",
+      "titulo": "Depoimento do vigia Valdir Santos",
+      "conteudo": "Na ronda das 22h40, viu a luz do Lab 3 acesa. Por volta das 23h, viu um rapaz com uma mochila grande saindo pela porta lateral. Não viu o rosto."
+    },
+    {
+      "id": "E3",
+      "titulo": "Depoimento da professora Helena Duarte",
+      "conteudo": "Guardou o drone no armário 4 às 19h40, depois da aula, e trancou com cadeado. Só ela e o monitor têm a chave do armário. Saiu do prédio logo depois."
+    },
+    {
+      "id": "E4",
+      "titulo": "Perícia",
+      "conteudo": "Armário 4 e porta do Lab 3 sem sinal de arrombamento. Nenhuma outra sala com problema."
+    }
+  ],
+
+  "pistas": [
+    {
+      "id": "alibi_horario",
+      "topico": "onde_estava",
+      "estresseMinimo": 0,
+      "titulo": "Álibi: horário",
+      "texto": "Rafael diz que trancou o Lab 3 e saiu do prédio às 21h45, e que não voltou mais.",
+      "fato": "Que trancou o lab e saiu às 21h45 e não voltou mais naquela noite.",
+      "assunto": "o que fez depois que os alunos saíram"
+    },
+    {
+      "id": "alibi_onibus",
+      "topico": "transporte",
+      "estresseMinimo": 0,
+      "titulo": "Álibi: ônibus",
+      "texto": "Diz que pegou o ônibus T5 das 21h50 e chegou em casa às 22h30.",
+      "fato": "Que pegou o T5 das 21h50 e chegou em casa umas 22h30.",
+      "assunto": "como voltou para casa"
+    },
+    {
+      "id": "chave",
+      "topico": "chave_armario",
+      "estresseMinimo": 0,
+      "titulo": "A chave",
+      "texto": "Admite que só ele e a professora Helena têm a chave do armário 4.",
+      "fato": "Que só ele e a professora Helena têm a chave do armário 4 (fale isso com desconforto).",
+      "assunto": "a chave do armário"
+    },
+    {
+      "id": "mochila",
+      "topico": "mochila",
+      "estresseMinimo": 0,
+      "titulo": "A mochila",
+      "texto": "Confirma que estava com a mochila grande de equipamento naquele dia.",
+      "fato": "Que estava com a mochila grande de equipamento, como sempre.",
+      "assunto": "a mochila"
+    },
+    {
+      "id": "drone_proprio",
+      "topico": "drone",
+      "estresseMinimo": 30,
+      "titulo": "O drone dele",
+      "texto": "Conta que o drone dele quebrou há um mês e não tem dinheiro para consertar.",
+      "fato": "Que o drone dele quebrou há um mês numa filmagem e ainda não deu para consertar.",
+      "assunto": "se ele tem drone"
+    },
+    {
+      "id": "freela",
+      "topico": "trabalho_dinheiro",
+      "estresseMinimo": 40,
+      "titulo": "O bico",
+      "texto": "Deixa escapar que filma casamentos como freelancer e tem um trabalho neste sábado.",
+      "fato": "Que faz freela filmando casamentos e tem um casamento para filmar neste sábado.",
+      "assunto": "trabalho fora da faculdade e dinheiro"
+    }
+  ],
+
+  "contradicao": {
+    "requer": ["alibi_horario"],
+    "estresseParaConfessar": 50,
+    "descricao": "Rafael afirmou que saiu às 21h45 e não voltou mais, mas o crachá dele entrou pela catraca lateral às 22h37 e saiu às 22h58.",
+    "negacao": "Diga que deve ser erro do sistema da catraca, ou que alguém usou o seu crachá, mas fique visivelmente abalado."
+  },
+
+  "confissao": "Rafael voltou à faculdade às 22h37, entrou pela catraca lateral para não passar na frente da recepção, abriu o armário 4 com a chave da monitoria e colocou o drone na mochila grande. Saiu às 22h58 pela mesma catraca. Pegou o drone emprestado para filmar o casamento de sábado, porque o drone dele está quebrado e ele precisava do dinheiro do freela. Pretendia devolver na segunda antes da aula, sem ninguém perceber. O drone está intacto, no quarto dele. Ele agiu sozinho e está arrependido.",
+
+  "advogado": "Rafael diz que não fala mais nada sem um advogado e encerra o depoimento."
 }
