@@ -5,21 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interrogatório IA</title>
 <style>
+  * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, sans-serif; background: #F8F6F0; color: #1A1A1A; }
   header { background: #1A1A1A; color: #fff; padding: 16px 24px; font-size: 20px; font-weight: 700; }
   main { display: grid; grid-template-columns: 1fr 300px; gap: 16px; max-width: 1000px; margin: 0 auto; padding: 16px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+
+  #conversa { display: flex; flex-direction: column; gap: 10px; min-height: 360px; margin-bottom: 12px; }
+  .msg { padding: 10px 14px; border-radius: 12px; max-width: 85%; line-height: 1.45; white-space: pre-wrap; }
+  .detetive { align-self: flex-end; background: #FF822C; }
+  .suspeito { align-self: flex-start; background: #fff; }
+  .sistema { align-self: stretch; max-width: none; background: #EAE6DC; font-size: 14px; }
+  .analise { font-size: 12px; color: #777; margin-bottom: 4px; }
+  .confronto { color: #C0392B; font-weight: 700; }
+  .suspeito em { color: #777; }
+  .pista-nova { font-size: 13px; color: #1E7B45; font-weight: 600; margin-top: 6px; }
+
+  form { display: flex; gap: 8px; }
+  textarea { flex: 1; padding: 10px; font: inherit; border: 2px solid #1A1A1A; border-radius: 10px; resize: vertical; }
+  button { padding: 0 20px; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: #1A1A1A; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  .bloco { background: #fff; border-radius: 12px; padding: 14px; }
+  .bloco h2 { margin: 0 0 10px; font-size: 15px; }
+  #barra { height: 14px; background: #EAE6DC; border-radius: 99px; overflow: hidden; }
+  #barra-nivel { height: 100%; width: 0; transition: width .4s, background .4s; }
+  #estresse-texto, #status { font-size: 13px; margin-top: 6px; color: #555; }
+  #pistas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  #pistas .bloqueada { color: #999; }
+  #arquivo { font-size: 13px; }
+  #arquivo h3 { font-size: 13px; margin: 10px 0 4px; }
+  #arquivo p { margin: 0; }
+  #arquivo table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  #arquivo td { padding: 2px 4px; border-bottom: 1px solid #eee; }
+
+  #fim { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #fim[hidden] { display: none; }
+  #fim .bloco { max-width: 560px; }
+  #fim h2 { font-size: 22px; }
 </style>
 </head>
 <body>
 <header>Interrogatório IA</header>
 <main>
-  <section id="chat">
-    <!-- TODO: conversa com o suspeito e campo da pergunta -->
+  <section>
+    <div id="conversa"></div>
+    <form id="formulario">
+      <textarea id="pergunta" rows="2" maxlength="500" placeholder="Faça uma pergunta ao suspeito" required></textarea>
+      <button id="enviar">Perguntar</button>
+    </form>
   </section>
-  <aside id="painel">
-    <!-- TODO: estresse, pistas e arquivo do caso -->
+
+  <aside>
+    <div class="bloco">
+      <h2>Estresse do suspeito</h2>
+      <div id="barra"><div id="barra-nivel"></div></div>
+      <div id="estresse-texto"></div>
+      <div id="status"></div>
+    </div>
+
+    <div class="bloco">
+      <h2>Pistas</h2>
+      <ul id="pistas"></ul>
+    </div>
+
+    <details class="bloco" open>
+      <summary><strong>Arquivo do caso</strong></summary>
+      <div id="arquivo"></div>
+    </details>
   </aside>
 </main>
-<script type="module" src="/app.js"></script>
+
+<div id="fim" hidden>
+  <div class="bloco">
+    <h2 id="fim-titulo"></h2>
+    <p id="fim-contradicao"></p>
+    <p id="fim-verdade"></p>
+    <p id="fim-resumo"></p>
+    <button id="reiniciar">Jogar de novo</button>
+  </div>
+</div>
+
+<script type="module" src="/js/web/app.js"></script>
 </body>
 </html>
